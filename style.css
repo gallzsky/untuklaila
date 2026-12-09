@@ -1,0 +1,126 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #100c0e;
+  color: #f4e5df;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+canvas[hidden] { display: none; }
+body { margin: 0; }
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 50% 26%, #2a181f 0%, #160f13 42%, #100c0e 73%);
+}
+
+.surprise {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+.signature {
+  position: absolute;
+  right: max(.75rem, env(safe-area-inset-right));
+  bottom: max(.5rem, env(safe-area-inset-bottom));
+  margin: 0;
+  color: #cba9b2;
+  font: .7rem/1.3 Consolas, "Courier New", monospace;
+  text-align: right;
+}
+.bouquet {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 38rem, max(20rem, 78svh));
+  margin-inline: auto;
+}
+.bouquet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4rem 0 0;
+  background: radial-gradient(ellipse 52% 43% at 50% 45%, #51273980, transparent);
+  pointer-events: none;
+}
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 480 / 450; }
+.petal-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fireworks {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.fireworks span {
+  position: absolute;
+  font: 700 clamp(.7rem, 2.5vw, 1.2rem)/1 Consolas, monospace;
+  text-shadow: 0 0 .55em currentColor;
+}
+.greeting {
+  width: min(100%, 38rem);
+  color: #fff0ec;
+  text-shadow: 0 0 .8rem #ee99b290;
+}
+.greeting.waiting { visibility: hidden; }
+.greeting h1 {
+  margin: .6rem 0 0;
+  font: 600 clamp(1.1rem, 5.5vw, 1.65rem)/1.3 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.greeting.has-ascii h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.code-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.15em 1.4em;
+  width: min(100%, 40rem);
+  margin: 0 auto;
+  color: #ffc5ca;
+  font-size: clamp(.375rem, 2.45vw, .8rem);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 .55em #ff9ab3, 0 0 1.15em #f094a6;
+}
+.ascii-word {
+  font-family: Consolas, "Courier New", monospace;
+  white-space: pre;
+}
+.ascii-word:nth-child(even) { color: #ffe6c9; }
+
+@media (max-width: 34rem) {
+  .surprise { padding: 1rem .75rem 2rem; }
+  .bouquet { width: min(100%, 28rem, max(15rem, 60svh)); }
+  .code-greeting { width: min(100%, 23rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fireworks { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .greeting:not(.waiting) .ascii-word { animation: glow-in .55s ease-out both; }
+  .greeting:not(.waiting) .ascii-word:nth-child(2) { animation-delay: .1s; }
+  .greeting:not(.waiting) .ascii-word:nth-child(3) { animation-delay: .2s; }
+  .greeting:not(.waiting) .ascii-word:nth-child(4) { animation-delay: .3s; }
+  .greeting:not(.waiting) .ascii-word:nth-child(5) { animation-delay: .4s; }
+
+  @keyframes glow-in {
+    from { opacity: 0; transform: scale(.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
